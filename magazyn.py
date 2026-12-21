@@ -1,4 +1,4 @@
-magazyn_code = """import pandas as pd
+magazyn_code = '''import pandas as pd
 import random
 
 def generuj_towary(seed=42):
@@ -43,4 +43,4 @@ def wydanie(df, nazwa, n):
         raise ValueError(f"Niewystarczająca ilość towaru '{nazwa}'! Dostępne: {stan_obecny}, wymagane: {n}.")
     nowy_df.loc[indeks, "liczba"] = stan_obecny - n
     return nowy_df
-"""
+'''

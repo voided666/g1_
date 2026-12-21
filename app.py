@@ -1,11 +1,11 @@
-app_code = """import streamlit as st
+app_code = '''import streamlit as st
 import pandas as pd
 from magazyn import generuj_towary, przyjecie, wydanie
 
 st.set_page_config(page_title="Zarządzanie Magazynem Odzieżowym", layout="centered")
 
 # Modern Dark Look z wykorzystaniem CSS injection
-st.markdown("""<style>
+css_style = """<style>
     .stApp {
         background-color: #0e1117;
         color: #ecf0f1;
@@ -32,7 +32,9 @@ st.markdown("""<style>
         background-color: #00cc6e !important;
         box-shadow: 0px 0px 10px #00ff88;
     }
-</style>""", unsafe_allow_html=True)
+</style>"""
+
+st.markdown(css_style, unsafe_allow_html=True)
 
 st.title("🕶️ Archive Vault: Dark Mode Warehouse")
 st.write("Ekskluzywny system logistyczny do zarządzania unikalną odzieżą (Etap 1).")
@@ -44,7 +46,7 @@ st.subheader("📥 / 📤 Nowa operacja")
 with st.form("operacja_form"):
     lista_towarow = list(st.session_state["towary"]["nazwa"].unique())
     rodzaj_operacji = st.selectbox("Wybierz typ operacji:", ["Przyjęcie", "Wydanie"])
-    
+
     if rodzaj_operacji == "Przyjęcie":
         opcja_towaru = st.radio("Typ towaru:", ["Wybierz z istniejących", "Dodaj całkowicie nowy towar"])
         if opcja_towaru == "Dodaj całkowicie nowy towar":
@@ -91,4 +93,4 @@ if not towary_niski_stan.empty:
     st.dataframe(towary_niski_stan, use_container_width=True)
 else:
     st.info("Wszystkie towary posiadają bezpieczną ilość zapasów (co najmniej 5 szt.).")
-"""
+'''
